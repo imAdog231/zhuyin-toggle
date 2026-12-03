@@ -28,7 +28,7 @@
 
 在 VirusTotal 報告中，少數防毒引擎將安裝檔標記為風險，常見標籤是 `InnoMod` 或 `Generic`。這是個人維護的免費開源工具，沒有購買商業程式碼簽章憑證。安裝檔用 Inno Setup 打包，部分引擎會根據這類未簽章安裝檔的特徵發出警告。依維護者檢視的掃描結果，Bitdefender 和 Avast 均未標記安裝檔。
 
-正式發布的主程式和安裝檔都由[公開的 GitHub Actions](https://github.com/imAdog231/zhuyin-toggle/actions/workflows/release.yml) 從原始碼自動編譯、打包，發布前沒有在本機手動修改。你可以在[版本頁面](https://github.com/imAdog231/zhuyin-toggle/releases/latest)對照[安裝檔 VirusTotal 報告](https://www.virustotal.com/gui/file/efc7f8f24c5d2775ac0cc9aa3829e867a1e5edf74fb62168ef10a6e89d28a47f)與$12c2402f8199e6f6de82ee5e95eec54249ae7fc3169a2315403395d460983cd6d)，或下載該版本的原始碼，依頁尾說明自行編譯。
+正式發布的主程式和安裝檔都由[公開的 GitHub Actions](https://github.com/imAdog231/zhuyin-toggle/actions/workflows/release.yml) 從原始碼自動編譯、打包，發布前沒有在本機手動修改。你可以在[版本頁面](https://github.com/imAdog231/zhuyin-toggle/releases/latest)對照[安裝檔 VirusTotal 報告](https://www.virustotal.com/gui/file/efc7f8f24c5d2775ac0cc9aa3829e867a1e5edf74fb62168ef10a6e89d28a47f)與[主程式 VirusTotal 報告](https://www.virustotal.com/gui/file/2c2402f8199e6f6de82ee5e95eec54249ae7fc3169a2315403395d460983cd6d)，或下載該版本的原始碼，依頁尾說明自行編譯。
 
 如果 Windows SmartScreen 顯示藍色提示框，確認檔案來自本專案後，可點選 **「其他資訊 → 仍要執行」**，不需要關閉防毒軟體。
 
@@ -83,7 +83,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\ZhuyinToggle-Setup.exe
 
 在 VirusTotal 报告中，少数杀毒引擎将安装程序标记为风险，常见标签是 `InnoMod` 或 `Generic`。这是个人维护的免费开源工具，没有购买商业代码签名证书。安装程序用 Inno Setup 打包，部分引擎会根据这类未签名安装程序的特征发出警告。根据维护者查看的扫描结果，Bitdefender 和 Avast 均未标记安装程序。
 
-正式发布的主程序和安装程序都由[公开的 GitHub Actions](https://github.com/imAdog231/zhuyin-toggle/actions/workflows/release.yml) 从源码自动编译、打包，发布前没有在本机手动修改。你可以在[版本页面](https://github.com/imAdog231/zhuyin-toggle/releases/latest)对照[安装程序 VirusTotal 报告](https://www.virustotal.com/gui/file/efc7f8f24c5d2775ac0cc9aa3829e867a1e5edf74fb62168ef10a6e89d28a47f)和$12c2402f8199e6f6de82ee5e95eec54249ae7fc3169a2315403395d460983cd6d)，也可以下载该版本的源码，按页尾说明自行编译。
+正式发布的主程序和安装程序都由[公开的 GitHub Actions](https://github.com/imAdog231/zhuyin-toggle/actions/workflows/release.yml) 从源码自动编译、打包，发布前没有在本机手动修改。你可以在[版本页面](https://github.com/imAdog231/zhuyin-toggle/releases/latest)对照[安装程序 VirusTotal 报告](https://www.virustotal.com/gui/file/efc7f8f24c5d2775ac0cc9aa3829e867a1e5edf74fb62168ef10a6e89d28a47f)和[主程序 VirusTotal 报告](https://www.virustotal.com/gui/file/2c2402f8199e6f6de82ee5e95eec54249ae7fc3169a2315403395d460983cd6d)，也可以下载该版本的源码，按页尾说明自行编译。
 
 如果 Windows SmartScreen 显示蓝色提示框，确认文件来自本项目后，可点击 **「更多信息 → 仍要运行」**，不需要关闭杀毒软件。
 

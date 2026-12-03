@@ -148,9 +148,13 @@ jobs:
           )
           foreach ($link in $links) {
             $pattern = '(\[' + [regex]::Escape($link.Label) + '\]\(https://www\.virustotal\.com/gui/file/)[0-9a-f]{64}(\))'
-            $updated = [regex]::Replace($text, $pattern, ('$1' + $link.Hash + '$2'))
+            $updated = [regex]::Replace($text, $pattern, ('${1}' + $link.Hash + '${2}'))
             if ($updated -eq $text) { throw "README link not found: $($link.Label)" }
             $text = $updated
+          }
+          foreach ($link in $links) {
+            $expected = '[' + $link.Label + '](https://www.virustotal.com/gui/file/' + $link.Hash + ')'
+            if (!$text.Contains($expected)) { throw "README link was not updated correctly: $($link.Label)" }
           }
           [IO.File]::WriteAllText($path, $text, (New-Object System.Text.UTF8Encoding($false)))
           git add README.md
