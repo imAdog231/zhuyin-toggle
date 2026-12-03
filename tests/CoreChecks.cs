@@ -1,7 +1,9 @@
 using System;
 using System.ComponentModel;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Security.Principal;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows.Forms;
 using System.Xml.Linq;
@@ -13,6 +15,47 @@ internal static class CoreChecks
     private static void Expect(bool condition, string detail)
     {
         if (!condition) throw new InvalidOperationException(detail);
+    }
+
+    private static string FindRepositoryFile(string relative)
+    {
+        string folder = AppDomain.CurrentDomain.BaseDirectory;
+        while (folder != null)
+        {
+            string path = Path.Combine(folder, relative);
+            if (File.Exists(path)) return path;
+            folder = Path.GetDirectoryName(folder);
+        }
+        throw new FileNotFoundException("Cannot find " + relative);
+    }
+
+    private static string ShortcutArguments(string path)
+    {
+        dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell", true));
+        try
+        {
+            dynamic link = shell.CreateShortcut(path);
+            try { return (string)link.Arguments; }
+            finally { Marshal.FinalReleaseComObject(link); }
+        }
+        finally { Marshal.FinalReleaseComObject(shell); }
+    }
+
+    private static void TestCommandLine()
+    {
+        Expect(Program.HasArgument(new[] { "--show-settings" }, "--show-settings"), "Missing show-settings argument");
+        Expect(Program.HasArgument(new[] { "--SHOW-SETTINGS" }, "--show-settings"), "Arguments should be case-insensitive");
+        Expect(!Program.HasArgument(new[] { "--show-settings=0", "" }, "--show-settings"), "Unexpected argument match");
+        Console.WriteLine("PASS --show-settings argument: exact and case-insensitive, no prefix match");
+    }
+
+    private static void TestInstallerArguments()
+    {
+        string iss = File.ReadAllText(FindRepositoryFile(Path.Combine("installer", "ZhuyinToggle.iss")));
+        string run = Regex.Match(iss, @"\[Run\]([\s\S]*?)(?:\r?\n\[|$)").Groups[1].Value;
+        Expect(Regex.IsMatch(run, @"Filename:\s*""\{app\}\\ZhuyinToggle\.exe"";\s*Parameters:\s*""--show-settings"""),
+            "Installer must launch ZhuyinToggle.exe with --show-settings");
+        Console.WriteLine("PASS installer [Run] passes --show-settings");
     }
 
     private static void TestKeys()
@@ -78,6 +121,8 @@ internal static class CoreChecks
                 Expect(!app.Enabled, "Unexpected startup default");
                 app.SetEnabled(true);
                 Expect(File.Exists(current) && app.Enabled && !old.Enabled, "Wrong shortcut target");
+                Expect(string.IsNullOrEmpty(ShortcutArguments(current)),
+                    "Startup shortcut must not pass --show-settings");
                 app.SetEnabled(false);
                 Expect(!File.Exists(current) && !app.Enabled, "Did not disable");
                 old.SetEnabled(true);
@@ -131,6 +176,8 @@ internal static class CoreChecks
     {
         try
         {
+            TestCommandLine();
+            TestInstallerArguments();
             TestKeys();
             TestPreferences();
             TestStartup();

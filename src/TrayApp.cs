@@ -1,5 +1,6 @@
 using System;
 using System.Drawing;
+using System.Threading;
 using System.Windows.Forms;
 
 namespace ZhuyinToggle
@@ -13,11 +14,14 @@ namespace ZhuyinToggle
         private readonly NotifyIcon icon = new NotifyIcon();
         private readonly ContextMenuStrip menu = new ContextMenuStrip();
         private readonly SettingsForm settings;
+        private readonly EventWaitHandle showSettings;
+        private readonly SynchronizationContext uiContext = new WindowsFormsSynchronizationContext();
         private Preferences preferences;
         private string mode;
 
-        public TrayApp()
+        public TrayApp(EventWaitHandle showSettings, bool showSettingsOnStart)
         {
+            this.showSettings = showSettings;
             bool first;
             string message = "";
             try { preferences = Preferences.Load(out first); }
@@ -57,7 +61,20 @@ namespace ZhuyinToggle
                 catch (Exception ex) { message += " 無法儲存偏好設定：" + ex.Message; }
             }
             UpdateTooltip();
-            if (first || message.Length != 0) settings.Open(preferences, message.Trim());
+            new Thread(WaitForShowSettings) { IsBackground = true, Name = "ZhuyinToggle show settings" }.Start();
+            if (showSettingsOnStart || first || message.Length != 0) settings.Open(preferences, message.Trim());
+        }
+
+        private void WaitForShowSettings()
+        {
+            while (true)
+            {
+                try { showSettings.WaitOne(); }
+                catch (ObjectDisposedException) { return; }
+                try { uiContext.Post(delegate { if (!settings.IsDisposed) settings.Open(preferences, ""); }, null); }
+                catch (ObjectDisposedException) { return; }
+                catch (InvalidOperationException) { return; }
+            }
         }
 
         private void UpdateTooltip()

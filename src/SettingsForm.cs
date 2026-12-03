@@ -1,11 +1,26 @@
 using System;
 using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace ZhuyinToggle
 {
     internal sealed class SettingsForm : Form
     {
+        private const int SwRestore = 9;
+        private const uint SwpNoSize = 0x0001;
+        private const uint SwpNoMove = 0x0002;
+        private const uint SwpShowWindow = 0x0040;
+        private static readonly IntPtr HwndTopmost = new IntPtr(-1);
+        private static readonly IntPtr HwndNotTopmost = new IntPtr(-2);
+        [DllImport("user32.dll")]
+        private static extern bool SetForegroundWindow(IntPtr hWnd);
+        [DllImport("user32.dll")]
+        private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+        [DllImport("user32.dll")]
+        private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int x, int y,
+            int cx, int cy, uint flags);
+
         private readonly Label active = new Label { AutoSize = true };
         private readonly ShortcutRecorder recorder = new ShortcutRecorder { ReadOnly = true, Width = 195, AccessibleName = "錄入快捷鍵" };
         private readonly CheckBox notify = new CheckBox { Text = "顯示繁簡切換通知", AutoSize = true };
@@ -70,7 +85,14 @@ namespace ZhuyinToggle
                 RefreshStartup();
                 Show();
             }
+            if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
+            ShowWindow(Handle, SwRestore);
+            // Briefly make the window topmost, then normal, so another foreground window cannot cover it.
+            SetWindowPos(Handle, HwndTopmost, 0, 0, 0, 0, SwpNoMove | SwpNoSize | SwpShowWindow);
+            SetWindowPos(Handle, HwndNotTopmost, 0, 0, 0, 0, SwpNoMove | SwpNoSize | SwpShowWindow);
+            BringToFront();
             Activate();
+            SetForegroundWindow(Handle);
         }
 
         private void UpdateActive()

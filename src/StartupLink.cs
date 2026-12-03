@@ -54,6 +54,7 @@ namespace ZhuyinToggle
                 {
                     link.TargetPath = executable;
                     link.WorkingDirectory = Path.GetDirectoryName(executable);
+                    link.Arguments = ""; // Startup stays in the tray; only setup passes --show-settings.
                     link.Description = "微軟注音繁簡切換";
                     link.Save();
                 }

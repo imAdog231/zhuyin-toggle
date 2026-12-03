@@ -30,18 +30,55 @@ function Invoke-Package($program, $step, [switch]$ExpectBlocked) {
     Write-Output "PASS $step (exit=$($process.ExitCode))"
 }
 
+function Start-App([string[]]$arguments = @()) {
+    if ($arguments.Count) { $process = Start-Process -FilePath $exe -ArgumentList $arguments -PassThru }
+    else { $process = Start-Process -FilePath $exe -PassThru }
+    if (!$process.WaitForInputIdle(10000) -or $process.HasExited) { throw 'App did not start.' }
+    return $process
+}
+
+function Wait-Window($process, [bool]$visible, $step) {
+    $deadline = [DateTime]::UtcNow.AddSeconds(15)
+    do {
+        Start-Sleep -Milliseconds 200
+        $process.Refresh()
+        if ($process.HasExited) { throw "$step exited before its window state was verified." }
+        $hasWindow = $process.MainWindowHandle -ne [IntPtr]::Zero
+    } while ($hasWindow -ne $visible -and [DateTime]::UtcNow -lt $deadline)
+    if ($hasWindow -ne $visible) { throw "$step expected window visible=$visible." }
+    return $process.MainWindowTitle
+}
+
 $app = $null
 try {
     Invoke-Package $setup 'fresh-install'
     if (!(Test-Path $exe) -or !(Test-Path $entry)) { throw 'Missing per-user executable or uninstall entry.' }
     $built = Get-FileHash "$PSScriptRoot\..\src\bin\Release\ZhuyinToggle.exe"
     if ((Get-FileHash $exe).Hash -ne $built.Hash) { throw 'Installed executable differs from the portable build input.' }
-    $app = Start-Process -FilePath $exe -PassThru
-    if (!$app.WaitForInputIdle(10000) -or $app.HasExited) { throw 'App did not start.' }
+    $app = Start-App
+    $title = Wait-Window $app $true 'first launch'
+    if ($title -notlike '*設定快捷鍵*') { throw "First launch showed an unexpected window: $title" }
+    $app.Kill()
+    $app.WaitForExit()
+    $app = $null
+    if (!(Test-Path -LiteralPath $prefs)) { throw 'First launch did not create preferences.' }
+    Write-Output 'PASS first launch opens the settings window'
+
+    $app = Start-App
+    $null = Wait-Window $app $false 'start with existing preferences'
+    Write-Output 'PASS existing preferences start quietly in the tray'
+
     $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
     [Threading.Mutex]::OpenExisting("Global\ZhuyinToggle.$sid").Dispose()
-    $second = Start-Process -FilePath $exe -PassThru
+    $second = Start-Process -FilePath $exe -ArgumentList '--show-settings' -PassThru
     if (!$second.WaitForExit(5000) -or $second.ExitCode -ne 0) { throw 'Second instance did not exit cleanly.' }
+    $title = Wait-Window $app $true 'show-settings wake-up'
+    if ($title -notlike '*設定快捷鍵*') { throw "show-settings showed an unexpected window: $title" }
+    Write-Output 'PASS --show-settings wakes the running instance and shows its settings window'
+    $second.Dispose()
+
+    $second = Start-Process -FilePath $exe -PassThru
+    if (!$second.WaitForExit(5000) -or $second.ExitCode -ne 0) { throw 'Second instance without arguments did not exit cleanly.' }
     Write-Output 'PASS installed app owns SID-scoped global mutex; second instance exits'
     Invoke-Package $setup 'running-app-blocks-upgrade' -ExpectBlocked
     Invoke-Package $uninstall 'running-app-blocks-uninstall' -ExpectBlocked

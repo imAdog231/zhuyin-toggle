@@ -32,7 +32,7 @@ Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreve
 Name: "{userprograms}\ZhuyinToggle"; Filename: "{app}\ZhuyinToggle.exe"
 
 [Run]
-Filename: "{app}\ZhuyinToggle.exe"; Description: "立即啟動"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\ZhuyinToggle.exe"; Parameters: "--show-settings"; Description: "立即啟動"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
 Type: files; Name: "{localappdata}\ZhuyinToggle\preferences.xml"

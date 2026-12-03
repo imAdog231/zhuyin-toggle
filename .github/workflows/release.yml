@@ -8,7 +8,7 @@ on:
         description: Version tag (select the matching ref, or a branch to tag for the first time)
         required: true
         type: string
-        default: v1.0.1
+        default: v1.0.2
 
 permissions:
   contents: read
@@ -124,3 +124,43 @@ jobs:
           if ($LASTEXITCODE) { throw 'Cannot attach release assets.' }
           gh release edit $env:TAG --notes-file $notes --draft=false
           if ($LASTEXITCODE) { throw 'Cannot publish release.' }
+      - name: Update README VirusTotal links
+        if: steps.version.outputs.published == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SETUP_HASH: ${{ steps.checksum.outputs.setup }}
+          CORE_HASH: ${{ steps.checksum.outputs.core }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git remote set-url origin "https://x-access-token:$env:GH_TOKEN@github.com/$env:GH_REPO.git"
+          git fetch origin main
+          if ($LASTEXITCODE) { throw 'Cannot fetch main.' }
+          git checkout -B main origin/main
+          if ($LASTEXITCODE) { throw 'Cannot check out main.' }
+          $path = 'README.md'
+          $text = [IO.File]::ReadAllText($path, [Text.Encoding]::UTF8)
+          $links = @(
+            @{ Label = '安裝檔 VirusTotal 報告'; Hash = $env:SETUP_HASH },
+            @{ Label = '安装程序 VirusTotal 报告'; Hash = $env:SETUP_HASH },
+            @{ Label = '主程式 VirusTotal 報告'; Hash = $env:CORE_HASH },
+            @{ Label = '主程序 VirusTotal 报告'; Hash = $env:CORE_HASH }
+          )
+          foreach ($link in $links) {
+            $pattern = '(\[' + [regex]::Escape($link.Label) + '\]\(https://www\.virustotal\.com/gui/file/)[0-9a-f]{64}(\))'
+            $updated = [regex]::Replace($text, $pattern, ('$1' + $link.Hash + '$2'))
+            if ($updated -eq $text) { throw "README link not found: $($link.Label)" }
+            $text = $updated
+          }
+          [IO.File]::WriteAllText($path, $text, (New-Object System.Text.UTF8Encoding($false)))
+          git add README.md
+          $changed = git diff --cached --name-only
+          if ($LASTEXITCODE) { throw 'Cannot inspect README changes.' }
+          if (!$changed) {
+            Write-Host 'README VirusTotal links are already current.'
+            exit 0
+          }
+          git commit -m "Update VirusTotal links for $env:TAG [skip ci]"
+          if ($LASTEXITCODE) { throw 'Cannot commit README.' }
+          git push origin HEAD:main
+          if ($LASTEXITCODE) { throw 'Cannot push README.' }
