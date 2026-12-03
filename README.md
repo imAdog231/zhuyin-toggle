@@ -16,7 +16,7 @@
 
 適用於 **Windows 11** 或 **Windows 10 1903 以上版本**，搭配「中文（繁體，台灣）」的微軟注音輸入法。工具介面為繁體中文。
 
-### 下載安裝，只要三步
+### 安裝與使用
 
 1. **[⬇ 下載 Windows 安裝程式（ZhuyinToggle-Setup.exe）](https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Setup.exe)**。
 2. 連按兩下下載好的檔案，依畫面提示完成安裝，保留最後一頁的「立即啟動」。不需要管理員權限，也不用另外安裝軟體。
@@ -24,11 +24,13 @@
 
 如果選了免安裝版，請將整個 ZIP 解壓縮到固定資料夾，再連按兩下 `ZhuyinToggle.exe`。
 
-### 點開後出現 Windows 藍色提示框？
+### 關於防毒掃描結果
 
-這是個人開發的開源小工具，沒有購買商業程式碼簽章憑證。新版剛發布時，Windows SmartScreen 可能還不認識它。確認是從上面的專案連結下載後，點選 **「其他資訊 → 仍要執行」** 即可，不需要關閉防毒軟體。
+在 VirusTotal 報告中，少數防毒引擎將安裝檔標記為風險，常見標籤是 `InnoMod` 或 `Generic`。這是個人維護的免費開源工具，沒有購買商業程式碼簽章憑證。安裝檔用 Inno Setup 打包，部分引擎會根據這類未簽章安裝檔的特徵發出警告。依維護者檢視的掃描結果，Bitdefender 和 Avast 均未標記安裝檔。
 
-少數使用 AI 判斷風險的防毒軟體也可能誤報，顯示 `InnoMod` 或 `Generic`。光看這些標籤無法判斷檔案是否安全。你可以[對照安裝檔和主程式的兩份 VirusTotal 報告](https://github.com/RyanBNB/zhuyin-toggle/releases/latest)，也可以查看[公開的 GitHub Actions 自動建置紀錄](https://github.com/RyanBNB/zhuyin-toggle/actions/workflows/release.yml)。
+正式發布的主程式和安裝檔都由[公開的 GitHub Actions](https://github.com/imAdog231/zhuyin-toggle/actions/workflows/release.yml) 從原始碼自動編譯、打包，發布前沒有在本機手動修改。你可以在[版本頁面](https://github.com/imAdog231/zhuyin-toggle/releases/latest)對照安裝檔與未打包主程式的兩份 VirusTotal 報告，或下載該版本的原始碼，依頁尾說明自行編譯。
+
+如果 Windows SmartScreen 顯示藍色提示框，確認檔案來自本專案後，可點選 **「其他資訊 → 仍要執行」**，不需要關閉防毒軟體。
 
 <details>
 <summary>想確認下載的檔案是否與發布版一致？</summary>
@@ -69,7 +71,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\ZhuyinToggle-Setup.exe
 
 适用于 **Windows 11** 或 **Windows 10 1903 及以上版本**，搭配「中文（繁体，台湾）」的微软注音输入法。工具界面为繁体中文。
 
-### 下载安装，只需三步
+### 安装与使用
 
 1. **[⬇ 下载 Windows 安装程序（ZhuyinToggle-Setup.exe）](https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Setup.exe)**。
 2. 双击下载好的文件，按提示完成安装，保留最后一页默认勾选的立即启动选项。无需管理员权限，也不用安装其他软件。
@@ -77,11 +79,13 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\ZhuyinToggle-Setup.exe
 
 如果选了免安装版，请将整个 ZIP 解压到固定文件夹，再双击 `ZhuyinToggle.exe`。
 
-### 双击后出现 Windows 蓝色提示框？
+### 关于杀毒软件的扫描结果
 
-这是个人开发的开源小工具，没有购买商业代码签名证书。新版刚发布时，Windows SmartScreen 可能还不认识它。确认是从上面的项目链接下载后，点击 **「更多信息 → 仍要运行」** 即可，不需要关闭杀毒软件。
+在 VirusTotal 报告中，少数杀毒引擎将安装程序标记为风险，常见标签是 `InnoMod` 或 `Generic`。这是个人维护的免费开源工具，没有购买商业代码签名证书。安装程序用 Inno Setup 打包，部分引擎会根据这类未签名安装程序的特征发出警告。根据维护者查看的扫描结果，Bitdefender 和 Avast 均未标记安装程序。
 
-少数使用 AI 判断风险的杀毒软件也可能误报，显示 `InnoMod` 或 `Generic`。单凭这些标签无法判断文件是否安全。你可以[对照安装程序和主程序的两份 VirusTotal 报告](https://github.com/RyanBNB/zhuyin-toggle/releases/latest)，也可以查看[公开的 GitHub Actions 自动构建记录](https://github.com/RyanBNB/zhuyin-toggle/actions/workflows/release.yml)。
+正式发布的主程序和安装程序都由[公开的 GitHub Actions](https://github.com/imAdog231/zhuyin-toggle/actions/workflows/release.yml) 从源码自动编译、打包，发布前没有在本机手动修改。你可以在[版本页面](https://github.com/imAdog231/zhuyin-toggle/releases/latest)对照安装程序和未打包主程序的两份 VirusTotal 报告，也可以下载该版本的源码，按页尾说明自行编译。
+
+如果 Windows SmartScreen 显示蓝色提示框，确认文件来自本项目后，可点击 **「更多信息 → 仍要运行」**，不需要关闭杀毒软件。
 
 <details>
 <summary>想确认下载的文件是否与发布版一致？</summary>
