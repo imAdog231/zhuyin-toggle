@@ -1,0 +1,33 @@
+name: Windows installer
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - name: Build .NET Framework 4.8 WinForms app
+        run: msbuild tests/ZhuyinToggle.Checks.csproj /p:Configuration=Release /p:TreatWarningsAsErrors=true /t:Rebuild
+      - name: Test hotkeys, preferences and startup shortcuts
+        run: .\tests\bin\Release\ZhuyinToggle.Checks.exe
+      - name: Package with Inno Setup
+        shell: pwsh
+        run: |
+          nuget install Tools.InnoSetup -Version 6.7.1 -Source https://api.nuget.org/v3/index.json -NonInteractive -OutputDirectory "$env:RUNNER_TEMP\inno"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "$env:RUNNER_TEMP\inno\Tools.InnoSetup.6.7.1\tools\ISCC.exe" installer/ZhuyinToggle.iss
+      - name: Verify install, running-app guards and uninstall
+        run: .\tests\Check-Installer.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-installer
+          path: dist/ZhuyinToggle-Setup.exe
+          if-no-files-found: error

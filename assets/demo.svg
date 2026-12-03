@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="346" viewBox="0 0 900 346" role="img" aria-labelledby="title desc">
+  <title id="title">微軟注音：在同一則草稿中按 F8 切換繁簡</title>
+  <desc id="desc">左側是同一個輸入框，依序輸入電腦、电脑、電腦。右側為預設快捷鍵 F8、切換通知與登入自啟的設定示意。</desc>
+  <style>
+    text { font-family:'Microsoft JhengHei','Noto Sans CJK TC','PingFang TC',sans-serif; fill:#132f37 }
+    .tag { fill:#24685d; font-size:15px; font-weight:bold }
+    .small { font-size:15px }
+    .key { font: bold 16px Consolas,monospace; fill:#164b41 }
+  </style>
+  <rect width="900" height="346" rx="18" fill="#eaf2ef"/>
+  <rect x="20" y="20" width="492" height="306" rx="12" fill="#fff"/>
+  <text class="tag" x="44" y="58">01　輸入效果</text>
+  <text x="44" y="98" font-size="26" font-weight="bold">同一則草稿，接著打</text>
+  <rect x="44" y="127" width="444" height="84" rx="8" fill="#f7faf9" stroke="#90aea6"/>
+  <text x="65" y="182" font-size="38" xml:space="preserve">電腦  <tspan fill="#147961">电脑</tspan>  電腦</text>
+  <path d="M390 150v40" stroke="#147961" stroke-width="2"/>
+  <text class="small" x="45" y="255">繁體</text>
+  <g fill="#dceee7"><rect x="95" y="232" width="51" height="32" rx="6"/><rect x="244" y="232" width="51" height="32" rx="6"/></g>
+  <text class="key" x="109" y="254">F8</text><text class="small" x="159" y="255">→ 簡體</text>
+  <text class="key" x="258" y="254">F8</text><text class="small" x="307" y="255">→ 繁體</text>
+  <text class="small" x="44" y="299">只改變接下來輸入的字形，原有文字保留。</text>
+  <rect x="528" y="20" width="352" height="306" rx="12" fill="#fff"/>
+  <text class="tag" x="552" y="58">02　設定快捷鍵</text>
+  <text class="small" x="552" y="97">目前生效的快捷鍵：F8</text>
+  <rect x="552" y="112" width="118" height="35" rx="5" fill="#f7faf9" stroke="#90aea6"/>
+  <text class="key" x="563" y="135">F8</text>
+  <rect x="680" y="112" width="138" height="35" rx="5" fill="#eaf2ef"/>
+  <text class="small" x="699" y="135">恢復預設 F8</text>
+  <rect x="552" y="174" width="18" height="18" rx="3" fill="#16745f"/>
+  <path d="m556 183 4 4 7-9" stroke="white" stroke-width="2" fill="none"/>
+  <text class="small" x="581" y="189">顯示繁簡切換通知</text>
+  <rect x="552" y="209" width="18" height="18" rx="3" fill="white" stroke="#90aea6"/>
+  <text class="small" x="581" y="224">登入 Windows 時自動啟動</text>
+  <rect x="552" y="259" width="105" height="38" rx="6" fill="#185847"/>
+  <text x="571" y="284" font-size="16" style="fill:white">儲存設定</text>
+  <text x="763" y="298" font-size="13" fill="#42665c">介面示意圖</text>
+</svg>

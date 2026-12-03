@@ -1,0 +1,112 @@
+name: Publish Windows release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Version tag (select the matching ref, or a branch to tag for the first time)
+        required: true
+        type: string
+        default: v1.0.0
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
+  publish:
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check version and release status
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if (!$env:TAG.StartsWith('v')) { throw 'Expected a version tag beginning with v.' }
+          $ref = "refs/tags/$env:TAG"
+          git check-ref-format $ref
+          if ($LASTEXITCODE) { throw 'Invalid tag name.' }
+          if (git tag --list $env:TAG) {
+            $commit = git rev-parse "$ref^{commit}"
+            if ($commit -ne $env:GITHUB_SHA) { throw 'This tag belongs to another commit. Select the tag as the workflow ref.' }
+          }
+          $releases = gh api --paginate "repos/$env:GH_REPO/releases?per_page=100" --jq '.[] | [.tag_name, .draft] | @tsv'
+          if ($LASTEXITCODE) { throw 'Cannot inspect existing releases.' }
+          $published = $releases -contains "$env:TAG`tfalse"
+          "published=$($published.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+          if ($published) { Write-Host 'Already published; preserving the original files and checksum.' }
+      - uses: actions/download-artifact@v4
+        if: steps.version.outputs.published == 'false'
+        with:
+          name: Windows-installer
+          path: dist
+      - name: Compute SHA-256
+        if: steps.version.outputs.published == 'false'
+        id: checksum
+        working-directory: dist
+        run: |
+          $file = 'ZhuyinToggle-Setup.exe'
+          $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash.ToLowerInvariant()
+          "$hash  $file" | Set-Content -Encoding ascii SHA256SUMS.txt
+          "sha256=$hash" >> $env:GITHUB_OUTPUT
+      - name: Submit installer to VirusTotal
+        if: steps.version.outputs.published == 'false'
+        id: vt
+        env:
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:VT_API_KEY)) {
+            Write-Host 'No VirusTotal key configured. Skipping submission.'
+            "status=未設定 API 金鑰，本次略過上傳。" >> $env:GITHUB_OUTPUT
+          } else {
+            $result = Invoke-RestMethod -Method Post -Uri 'https://www.virustotal.com/api/v3/files' `
+              -Headers @{ 'x-apikey' = $env:VT_API_KEY } -Form @{ file = (Get-Item 'dist/ZhuyinToggle-Setup.exe') } `
+              -MaximumRetryCount 2 -RetryIntervalSec 15
+            if ($result.data.type -ne 'analysis' -or !$result.data.id) { throw 'VirusTotal did not return an analysis ID.' }
+            "status=已上傳，掃描結果可能稍後才會顯示。" >> $env:GITHUB_OUTPUT
+          }
+      - name: Publish installer, checksum and scan link
+        if: steps.version.outputs.published == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA256: ${{ steps.checksum.outputs.sha256 }}
+          VT_STATUS: ${{ steps.vt.outputs.status }}
+        run: |
+          @"
+          安裝檔由 GitHub Actions 公開自動建置。[查看本次建置紀錄]($env:GITHUB_SERVER_URL/$env:GH_REPO/actions/runs/$env:GITHUB_RUN_ID)
+
+          **ZhuyinToggle-Setup.exe · SHA-256**
+
+              $env:SHA256
+
+          請下載附件 SHA256SUMS.txt 核對。[VirusTotal 掃毒報告](https://www.virustotal.com/gui/file/$env:SHA256)：$env:VT_STATUS
+          "@ | Set-Content -Encoding utf8NoBOM "$env:RUNNER_TEMP/notes.md"
+
+          $notes = "$env:RUNNER_TEMP/notes.md"
+          $assets = @('dist/ZhuyinToggle-Setup.exe', 'dist/SHA256SUMS.txt')
+          $draft = gh release view $env:TAG --json isDraft --jq '.isDraft' 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $env:TAG --draft --target $env:GITHUB_SHA --title "ZhuyinToggle $env:TAG" --notes-file $notes
+            if ($LASTEXITCODE) { throw 'Cannot create draft release.' }
+          } elseif ($draft -ne 'true') { throw 'Release was published concurrently.' }
+          gh release upload $env:TAG @assets --clobber
+          if ($LASTEXITCODE) { throw 'Cannot attach release assets.' }
+          gh release edit $env:TAG --notes-file $notes --draft=false
+          if ($LASTEXITCODE) { throw 'Cannot publish release.' }
