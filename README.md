@@ -4,7 +4,15 @@
 
 # ZhuyinToggle｜微软注音繁简一键切换
 
-**按一下 `F8`，就能在同一个输入框接着打简体或繁体。** 例如先打「電腦」，按 `F8` 再打就是「电脑」。已经打好的字不会改变，消息也不会被发送。
+在同一个输入框按 `F8`，就能从「電腦」切到「电脑」，不改动草稿，也不会发送消息。
+
+<div align="center">
+  <a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Setup.exe"><img src="assets/btn-download-cn.svg" width="280" height="52" alt="立即下载 Windows 安装文件 (.exe)"></a><br>
+  下载后双击即可安装，免管理员权限｜按 F8 切换繁简<br>
+  <sub><a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Portable.zip">免安装 ZIP</a> · <a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/SHA256SUMS.txt">SHA-256 校验文件</a> · <a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest">VirusTotal 扫描报告</a></sub>
+</div>
+
+![同一个输入框先后打出「電腦 电脑 電腦」，右侧是快捷键设置示意](assets/demo.svg)
 
 适用于 **Windows 11** 或 **Windows 10 1903 及以上版本**，搭配「中文（繁体，台湾）」的微软注音输入法。工具界面为繁体中文。
 
@@ -14,9 +22,7 @@
 2. 双击下载好的文件，按提示完成安装，保留最后一页的「立即啟動」。无需管理员权限，也不用安装其他软件。
 3. 在原来的输入框按 **`F8`** 切换繁简，继续打字。想换快捷键或登录 Windows 时自动启动，可在首次打开的设置窗口里调整。
 
-不想安装？[下载免安装版 ZIP](https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Portable.zip)，将整个文件解压到固定文件夹，再双击 `ZhuyinToggle.exe`。
-
-![同一个输入框先后打出「電腦 电脑 電腦」，右侧是快捷键设置示意](assets/demo.svg)
+如果选了免安装版，请将整个 ZIP 解压到固定文件夹，再双击 `ZhuyinToggle.exe`。
 
 ### 双击后出现 Windows 蓝色提示框？
 
@@ -51,7 +57,15 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\ZhuyinToggle-Setup.exe
 
 # ZhuyinToggle｜微軟注音繁簡一鍵切換
 
-**按一下 `F8`，就能在同一個輸入框接著打簡體或繁體。** 例如先打「電腦」，按 `F8` 再打就是「电脑」。已經打好的字不會改變，訊息也不會送出。
+在同一個輸入框按 `F8`，就能從「電腦」切到「电脑」，不改動草稿，也不會送出訊息。
+
+<div align="center">
+  <a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Setup.exe"><img src="assets/btn-download.svg" width="280" height="52" alt="立即下載 Windows 安裝檔 (.exe)"></a><br>
+  下載後雙擊即可安裝，免管理員權限｜按 F8 切換繁簡<br>
+  <sub><a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Portable.zip">免安裝 ZIP</a> · <a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/SHA256SUMS.txt">SHA-256 校驗檔</a> · <a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest">VirusTotal 掃毒報告</a></sub>
+</div>
+
+![同一個輸入框先後打出「電腦 电脑 電腦」，右側是快捷鍵設定示意](assets/demo.svg)
 
 適用於 **Windows 11** 或 **Windows 10 1903 以上版本**，搭配「中文（繁體，台灣）」的微軟注音輸入法。工具介面為繁體中文。
 
@@ -61,9 +75,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\ZhuyinToggle-Setup.exe
 2. 連按兩下下載好的檔案，依畫面提示完成安裝，保留最後一頁的「立即啟動」。不需要管理員權限，也不用另外安裝軟體。
 3. 在原本的輸入框按 **`F8`** 切換繁簡，繼續打字。想換快捷鍵或登入 Windows 時自動啟動，可在首次開啟的設定視窗調整。
 
-不想安裝？[下載免安裝版 ZIP](https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Portable.zip)，將整個檔案解壓縮到固定資料夾，再連按兩下 `ZhuyinToggle.exe`。
-
-![同一個輸入框先後打出「電腦 电脑 電腦」，右側是快捷鍵設定示意](assets/demo.svg)
+如果選了免安裝版，請將整個 ZIP 解壓縮到固定資料夾，再連按兩下 `ZhuyinToggle.exe`。
 
 ### 點開後出現 Windows 藍色提示框？
 
