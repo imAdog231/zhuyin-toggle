@@ -1,6 +1,6 @@
 [繁體中文](#zh-tw) | [简体中文](#zh-cn)
 
-[![⬇️ 下載 Windows 安裝程式](https://img.shields.io/badge/⬇️_下載_Windows_安裝程式-17634f?style=for-the-badge)](https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Setup.exe)　[最新 Release：SHA-256 校驗檔與 VirusTotal 掃毒報告](https://github.com/RyanBNB/zhuyin-toggle/releases/latest)
+[![⬇️ 下載 Windows 安裝程式](https://img.shields.io/badge/⬇️_下載_Windows_安裝程式-17634f?style=for-the-badge)](https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Setup.exe)　[下載免安裝版 ZIP](https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Portable.zip) · [SHA-256 與兩份 VirusTotal 報告](https://github.com/RyanBNB/zhuyin-toggle/releases/latest)
 
 <a id="zh-tw"></a>
 
@@ -19,7 +19,9 @@
 
 ### 安全性與透明度說明
 
-Release 安裝檔全程由公開的 [GitHub Actions](https://github.com/RyanBNB/zhuyin-toggle/actions/workflows/release.yml) 從該版本原始碼編譯、測試及打包。每個 Release 都連回該次建置紀錄，並提供 `SHA256SUMS.txt` 及該檔案的 VirusTotal 報告連結。
+安裝版與[免安裝版](https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Portable.zip) 共用同一個 C# 主程式，由公開的 [GitHub Actions](https://github.com/RyanBNB/zhuyin-toggle/actions/workflows/release.yml) 從原始碼編譯、測試及打包。選用免安裝版時，請將整個 ZIP 解壓縮到固定資料夾，再執行 `ZhuyinToggle.exe`。從 v1.0.1 起，`SHA256SUMS.txt` 列出安裝檔、ZIP 與解壓後主程式的雜湊；下方指令的檔名可換成要驗證的檔案。
+
+少數引擎對未簽章 Inno Setup 安裝檔標示 `InnoMod`、`ObfuscatedPoly` 或 `Generic` 時，可能是針對安裝外殼的啟發式誤報。單憑標籤無法斷定是誤報；可在 Release 分別查看安裝檔與純主程式的 VirusTotal 報告，並對照該次公開建置紀錄。
 
 從[同一個 Release](https://github.com/RyanBNB/zhuyin-toggle/releases/latest) 下載安裝檔與校驗檔，在下載位置開啟 PowerShell：
 
@@ -72,7 +74,9 @@ ISCC installer\ZhuyinToggle.iss
 
 ### 安全性与透明度说明
 
-Release 安装程序全程由公开的 [GitHub Actions](https://github.com/RyanBNB/zhuyin-toggle/actions/workflows/release.yml) 从该版本源码编译、测试并打包。每个 Release 都附有当次构建记录、`SHA256SUMS.txt` 校验文件和对应的 VirusTotal 扫描报告链接。
+安装版与[免安装版](https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Portable.zip) 使用同一个 C# 主程序，由公开的 [GitHub Actions](https://github.com/RyanBNB/zhuyin-toggle/actions/workflows/release.yml) 从源码编译、测试并打包。选择免安装版时，请将整个 ZIP 解压到固定文件夹，再运行 `ZhuyinToggle.exe`。从 v1.0.1 起，`SHA256SUMS.txt` 列出安装程序、ZIP 和解压后主程序的哈希；可将下方命令中的文件名换成要验证的文件。
+
+少数引擎对未签名的 Inno Setup 安装程序标记 `InnoMod`、`ObfuscatedPoly` 或 `Generic` 时，可能是针对安装程序外壳的启发式误报。仅凭标签无法断定是误报；可在 Release 分别查看安装程序与纯主程序的 VirusTotal 报告，并对照当次公开构建记录。
 
 从[同一个 Release](https://github.com/RyanBNB/zhuyin-toggle/releases/latest) 下载安装程序与校验文件，在下载位置打开 PowerShell：
 

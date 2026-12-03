@@ -26,8 +26,13 @@ jobs:
           & "$env:RUNNER_TEMP\inno\Tools.InnoSetup.6.7.1\tools\ISCC.exe" installer/ZhuyinToggle.iss
       - name: Verify install, running-app guards and uninstall
         run: .\tests\Check-Installer.ps1
+      - name: Package standalone WinForms application
+        run: |
+          Compress-Archive -LiteralPath 'src/bin/Release/ZhuyinToggle.exe', 'src/bin/Release/ZhuyinToggle.exe.config', 'LICENSE' -DestinationPath 'dist/ZhuyinToggle-Portable.zip'
       - uses: actions/upload-artifact@v4
         with:
-          name: Windows-installer
-          path: dist/ZhuyinToggle-Setup.exe
+          name: Windows-packages
+          path: |
+            dist/ZhuyinToggle-Setup.exe
+            dist/ZhuyinToggle-Portable.zip
           if-no-files-found: error

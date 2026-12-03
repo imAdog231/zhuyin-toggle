@@ -12,8 +12,8 @@ DisableDirPage=yes
 UninstallDisplayIcon={app}\ZhuyinToggle.exe
 OutputDir=..\dist
 OutputBaseFilename=ZhuyinToggle-Setup
-Compression=lzma2
-SolidCompression=yes
+Compression=zip
+SolidCompression=no
 WizardStyle=modern
 
 [Languages]

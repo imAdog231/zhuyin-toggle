@@ -34,6 +34,8 @@ $app = $null
 try {
     Invoke-Package $setup 'fresh-install'
     if (!(Test-Path $exe) -or !(Test-Path $entry)) { throw 'Missing per-user executable or uninstall entry.' }
+    $built = Get-FileHash "$PSScriptRoot\..\src\bin\Release\ZhuyinToggle.exe"
+    if ((Get-FileHash $exe).Hash -ne $built.Hash) { throw 'Installed executable differs from the portable build input.' }
     $app = Start-Process -FilePath $exe -PassThru
     if (!$app.WaitForInputIdle(10000) -or $app.HasExited) { throw 'App did not start.' }
     $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value

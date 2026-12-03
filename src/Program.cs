@@ -8,8 +8,8 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("ZhuyinToggle")]
 [assembly: AssemblyProduct("ZhuyinToggle")]
 [assembly: AssemblyDescription("微軟注音繁簡切換")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
 [assembly: InternalsVisibleTo("ZhuyinToggle.Checks")]
 
 namespace ZhuyinToggle
