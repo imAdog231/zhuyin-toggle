@@ -1,57 +1,4 @@
-[简体中文](#zh-cn) | [繁體中文](#zh-tw)
-
-<a id="zh-cn"></a>
-
-# ZhuyinToggle｜微软注音繁简一键切换
-
-在同一个输入框按 `F8`，就能从「電腦」切到「电脑」，不改动草稿，也不会发送消息。
-
-<div align="center">
-  <a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Setup.exe"><img src="assets/btn-download-cn.svg" width="280" height="52" alt="立即下载 Windows 安装文件 (.exe)"></a><br>
-  下载后双击即可安装，免管理员权限｜按 F8 切换繁简<br>
-  <sub><a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Portable.zip">免安装 ZIP</a> · <a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/SHA256SUMS.txt">SHA-256 校验文件</a> · <a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest">VirusTotal 扫描报告</a></sub>
-</div>
-
-![同一个输入框先后打出「電腦 电脑 電腦」，右侧是快捷键设置示意](assets/demo.svg)
-
-适用于 **Windows 11** 或 **Windows 10 1903 及以上版本**，搭配「中文（繁体，台湾）」的微软注音输入法。工具界面为繁体中文。
-
-### 下载安装，只需三步
-
-1. **[⬇ 下载 Windows 安装程序（ZhuyinToggle-Setup.exe）](https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Setup.exe)**。
-2. 双击下载好的文件，按提示完成安装，保留最后一页的「立即啟動」。无需管理员权限，也不用安装其他软件。
-3. 在原来的输入框按 **`F8`** 切换繁简，继续打字。想换快捷键或登录 Windows 时自动启动，可在首次打开的设置窗口里调整。
-
-如果选了免安装版，请将整个 ZIP 解压到固定文件夹，再双击 `ZhuyinToggle.exe`。
-
-### 双击后出现 Windows 蓝色提示框？
-
-这是个人开发的开源小工具，没有购买商业代码签名证书。新版刚发布时，Windows SmartScreen 可能还不认识它。确认是从上面的项目链接下载后，点击 **「更多信息 → 仍要运行」** 即可，不需要关闭杀毒软件。
-
-少数使用 AI 判断风险的杀毒软件也可能误报，显示 `InnoMod` 或 `Generic`。单凭这些标签无法判断文件是否安全。你可以[对照安装程序和主程序的两份 VirusTotal 报告](https://github.com/RyanBNB/zhuyin-toggle/releases/latest)，也可以查看[公开的 GitHub Actions 自动构建记录](https://github.com/RyanBNB/zhuyin-toggle/actions/workflows/release.yml)。
-
-<details>
-<summary>想确认下载的文件是否与发布版一致？</summary>
-
-下载同一版本的 [SHA256SUMS.txt](https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/SHA256SUMS.txt)，在安装程序所在的文件夹打开 PowerShell，运行：
-
-```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\ZhuyinToggle-Setup.exe
-```
-
-将 `Hash` 与校验文件中同名文件的那一行比对，忽略大小写。两者应完全一致；如果不同，请勿运行。
-
-</details>
-
-### 使用小提示
-
-- **找不到设置？** 点 `X` 只会收起窗口。在任务栏右下角找到工具图标（可能在 `∧` 里），右键选「設定快捷鍵」；选「結束」才会退出。
-- **提示快捷键被占用？** 试试 `F9` 或 `Ctrl + Alt + B`，再点「儲存設定」。如果新键被占用，原来能用的键仍然有效。
-- **切换后还是原来的字形？** 先确认使用的是微软注音，并完成当前选字。若提示找不到设置，可在微软注音的「一般」设置里手动切换一次繁简。全屏游戏可能因短暂切换焦点而闪烁或切回桌面。
-
-感谢 LinYa 分享[微软注音繁简切换方法](https://home.gamer.com.tw/artwork.php?sn=6002596)。项目采用 [MIT 许可证](LICENSE)；安装程序的繁体译文保留 [Inno Setup 许可](installer/Inno-LICENSE.txt)。
-
----
+[繁體中文](#zh-tw) | [简体中文](#zh-cn)
 
 <a id="zh-tw"></a>
 
@@ -60,7 +7,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\ZhuyinToggle-Setup.exe
 在同一個輸入框按 `F8`，就能從「電腦」切到「电脑」，不改動草稿，也不會送出訊息。
 
 <div align="center">
-  <a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Setup.exe"><img src="assets/btn-download.svg" width="280" height="52" alt="立即下載 Windows 安裝檔 (.exe)"></a><br>
+  <a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Setup.exe"><img src="assets/btn-download.svg" width="320" height="52" alt="立即下載 Windows 安裝檔 (.exe)"></a><br>
   下載後雙擊即可安裝，免管理員權限｜按 F8 切換繁簡<br>
   <sub><a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Portable.zip">免安裝 ZIP</a> · <a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/SHA256SUMS.txt">SHA-256 校驗檔</a> · <a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest">VirusTotal 掃毒報告</a></sub>
 </div>
@@ -104,12 +51,65 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\ZhuyinToggle-Setup.exe
 
 感謝 LinYa 分享[微軟注音繁簡切換方法](https://home.gamer.com.tw/artwork.php?sn=6002596)。專案採 [MIT 授權](LICENSE)；安裝程式的繁體中文譯文保留 [Inno Setup 授權](installer/Inno-LICENSE.txt)。
 
+---
+
+<a id="zh-cn"></a>
+
+# ZhuyinToggle｜微软注音繁简一键切换
+
+在同一个输入框按 `F8`，就能从「電腦」切到「电脑」，不改动草稿，也不会发送消息。
+
+<div align="center">
+  <a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Setup.exe"><img src="assets/btn-download-cn.svg" width="320" height="52" alt="立即下载 Windows 安装文件 (.exe)"></a><br>
+  下载后双击即可安装，免管理员权限｜按 F8 切换繁简<br>
+  <sub><a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Portable.zip">免安装 ZIP</a> · <a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/SHA256SUMS.txt">SHA-256 校验文件</a> · <a href="https://github.com/RyanBNB/zhuyin-toggle/releases/latest">VirusTotal 扫描报告</a></sub>
+</div>
+
+![同一个输入框先后打出「電腦 电脑 電腦」，右侧是快捷键设置示意](assets/demo.svg)
+
+适用于 **Windows 11** 或 **Windows 10 1903 及以上版本**，搭配「中文（繁体，台湾）」的微软注音输入法。工具界面为繁体中文。
+
+### 下载安装，只需三步
+
+1. **[⬇ 下载 Windows 安装程序（ZhuyinToggle-Setup.exe）](https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/ZhuyinToggle-Setup.exe)**。
+2. 双击下载好的文件，按提示完成安装，保留最后一页默认勾选的立即启动选项。无需管理员权限，也不用安装其他软件。
+3. 在原来的输入框按 **`F8`** 切换繁简，继续打字。想换快捷键或登录 Windows 时自动启动，可在首次打开的设置窗口里调整。
+
+如果选了免安装版，请将整个 ZIP 解压到固定文件夹，再双击 `ZhuyinToggle.exe`。
+
+### 双击后出现 Windows 蓝色提示框？
+
+这是个人开发的开源小工具，没有购买商业代码签名证书。新版刚发布时，Windows SmartScreen 可能还不认识它。确认是从上面的项目链接下载后，点击 **「更多信息 → 仍要运行」** 即可，不需要关闭杀毒软件。
+
+少数使用 AI 判断风险的杀毒软件也可能误报，显示 `InnoMod` 或 `Generic`。单凭这些标签无法判断文件是否安全。你可以[对照安装程序和主程序的两份 VirusTotal 报告](https://github.com/RyanBNB/zhuyin-toggle/releases/latest)，也可以查看[公开的 GitHub Actions 自动构建记录](https://github.com/RyanBNB/zhuyin-toggle/actions/workflows/release.yml)。
+
 <details>
-<summary>开发者：构建与发布｜開發者：建置與發布</summary>
+<summary>想确认下载的文件是否与发布版一致？</summary>
 
-如需自行编译，请准备 Visual Studio Build Tools（MSBuild、.NET Framework 4.8 Targeting Pack）和 Inno Setup 6.7.1，然后运行以下命令。
+下载同一版本的 [SHA256SUMS.txt](https://github.com/RyanBNB/zhuyin-toggle/releases/latest/download/SHA256SUMS.txt)，在安装程序所在的文件夹打开 PowerShell，运行：
 
-若想自行編譯，請準備相同的工具，再執行以下指令。
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\ZhuyinToggle-Setup.exe
+```
+
+将 `Hash` 与校验文件中同名文件的那一行比对，忽略大小写。两者应完全一致；如果不同，请勿运行。
+
+</details>
+
+### 使用小提示
+
+- **找不到设置？** 点 `X` 只会收起窗口。在任务栏右下角找到工具图标（可能在 `∧` 里），右键可以打开快捷键设置，也可以退出工具。
+- **提示快捷键被占用？** 试试 `F9` 或 `Ctrl + Alt + B`，然后保存设置。如果新键被占用，原来能用的键仍然有效。
+- **切换后还是原来的字形？** 先确认使用的是微软注音，并完成当前选字。若提示找不到设置，可在微软注音的「一般」设置里手动切换一次繁简。全屏游戏可能因短暂切换焦点而闪烁或切回桌面。
+
+感谢 LinYa 分享[微软注音繁简切换方法](https://home.gamer.com.tw/artwork.php?sn=6002596)。项目采用 [MIT 许可证](LICENSE)；安装程序的繁体译文保留 [Inno Setup 许可](installer/Inno-LICENSE.txt)。
+
+<details>
+<summary>開發者：建置與發布｜开发者：构建与发布</summary>
+
+若想自行編譯，請準備 Visual Studio Build Tools（MSBuild、.NET Framework 4.8 Targeting Pack）及 Inno Setup 6.7.1，再執行以下指令。
+
+如需自行编译，请准备上述工具，然后运行以下命令。
 
 ```bat
 git clone https://github.com/RyanBNB/zhuyin-toggle.git
@@ -118,8 +118,8 @@ msbuild src\ZhuyinToggle.csproj /p:Configuration=Release
 ISCC installer\ZhuyinToggle.iss
 ```
 
-安装程序位于 `dist\ZhuyinToggle-Setup.exe`。[构建流程](.github/workflows/build.yml)包含自动测试；推送 `v*` 标签或手动运行 [Publish Windows release](.github/workflows/release.yml) 即可发布。
-
 安裝檔位於 `dist\ZhuyinToggle-Setup.exe`。[建置流程](.github/workflows/build.yml)包含自動測試；推送 `v*` 標籤或手動執行 [Publish Windows release](.github/workflows/release.yml) 即可發布。
+
+安装程序位于 `dist\ZhuyinToggle-Setup.exe`。[构建流程](.github/workflows/build.yml)包含自动测试；推送 `v*` 标签或手动运行 [Publish Windows release](.github/workflows/release.yml) 即可发布。
 
 </details>
